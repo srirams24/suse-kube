@@ -1,0 +1,14 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: envar-demo
+  labels:
+    purpose: demonstrate-envars
+spec:
+  containers:
+    - name: envar-demo-container
+      image: gcr.io/google-samples/node-hello:1.0
+      env:
+      - name: DEMO_GREETING
+        value: "SUSE Rocks!"
+

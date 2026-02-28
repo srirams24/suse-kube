@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: longhorn-original-web
+spec:
+  selector:
+   matchLabels:
+     app: longhorn-original-web
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: longhorn-original-web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.9.0
+        ports:
+          - name: web
+            containerPort: 80
+        volumeMounts:
+            - name: longhorn-original-vol
+              mountPath: "/usr/share/nginx/html"
+      volumes:
+      - name: longhorn-original-vol
+        persistentVolumeClaim:
+          claimName: longhorn-original-claim

@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-with-sidecar
+spec:
+  containers:
+  - name: loguploader
+    image: opensuse/leap:15.5
+    command:
+      - "bin/bash"
+      - "-c"
+      - 'if ! [ -e /usr/bin/scp ]; then zypper in -y openssh sshpass; fi; if ! [ -e ~/.ssh/known_hosts ]; then mkdir -p ~/.ssh; ssh-keyscan 172.30.201.2 > ~/.ssh/known_hosts; fi;  while true; do sshpass -p "linux" scp /logdir/logfile tux@172.30.201.2:~/Downloads/pod-sidecar-logfile; sleep 5; done'
+    volumeMounts:
+      - name: logdir
+        mountPath: "/logdir"
+  - name: app
+    image: opensuse/leap:15.5
+    command:
+      - "bin/bash"
+      - "-c"
+      - 'while true; do echo "New Logging Message - $(date)" | tee -a /logdir/logfile; sleep 5; done'
+    volumeMounts:
+      - name: logdir
+        mountPath: "/logdir"
+  volumes:
+    - name: logdir
+      emptyDir: {}

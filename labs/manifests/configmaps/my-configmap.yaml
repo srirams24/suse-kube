@@ -1,0 +1,7 @@
+kind: ConfigMap 
+apiVersion: v1 
+metadata:
+  name: my-configmap 
+data:
+  CONFIG_VAR1: value_1
+  CONFIG_VAR2: value_2

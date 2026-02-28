@@ -1,0 +1,17 @@
+# originally from http://kubernetesbyexample.com/labels/
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: musician-5
+  annotations:
+    givenname: davy
+  labels:
+    band: monkees
+    instrument: vocals
+spec:
+  containers:
+  - name: sise
+    image: mhausenblas/simpleservice:0.5.0
+    ports:
+    - containerPort: 9876

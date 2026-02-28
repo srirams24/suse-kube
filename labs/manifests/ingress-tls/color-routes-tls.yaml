@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: color-ingress-tls
+  annotations:
+    ingress.kubernetes.io/rewrite-target: /
+spec:
+  tls:
+  - hosts:
+      - https-colors.example.com
+    secretName: colors-tls-secret
+  rules:
+  - host: https-colors.example.com
+    http:
+      paths:
+        - path: /red
+          pathType: Prefix
+          backend:
+            service: 
+              name: red-service
+              port:
+                number: 5678
+        - path: /green
+          pathType: Prefix
+          backend:
+            service: 
+              name: green-service
+              port:
+                number: 5678
+        - path: /blue
+          pathType: Prefix
+          backend:
+            service: 
+              name: blue-service
+              port:
+                number: 5678

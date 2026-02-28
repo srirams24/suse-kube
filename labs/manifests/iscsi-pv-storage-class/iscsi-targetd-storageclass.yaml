@@ -1,0 +1,13 @@
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: iscsi-targetd
+provisioner: iscsi-targetd
+parameters:
+  targetPortal: 172.30.201.2
+  iqn: iqn.2023-02.com.example:target01
+  iscsiInterface: default
+  volumeGroup: vg-targetd
+  initiators: iqn.2023-02.com.example:node1, iqn.2023-02.com.example:node2, iqn.2023-02.com.example:node3
+  chapAuthDiscovery: "false"
+  chapAuthSession: "false"

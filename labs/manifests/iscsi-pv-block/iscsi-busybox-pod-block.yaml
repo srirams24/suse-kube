@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: iscsi-busybox-block
+spec:
+  containers:
+    - image: registry.suse.com/bci/bci-busybox:latest
+      name: busybox
+      command: ["/bin/sh", "-c"]
+      args: [ "tail -f /dev/null" ]
+      volumeDevices:
+        - name: iscsi-lun-block
+          devicePath: /dev/xvda
+  volumes:
+    - name: iscsi-lun-block
+      persistentVolumeClaim:
+        claimName: iscsi-lun-claim-block

@@ -1,0 +1,20 @@
+# originally from http://kubernetesbyexample.com/labels/
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: paul
+  annotations:
+    givenname: paul
+    surname: mccartney
+  labels:
+    band: beatles
+    instrument: bass
+spec:
+  containers:
+  - name: sise
+    image: mhausenblas/simpleservice:0.5.0
+    ports:
+    - containerPort: 9876
+  nodeSelector:
+    band: beatles

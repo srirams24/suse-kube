@@ -1,0 +1,14 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: longhorn-clone-claim
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "longhorn"
+  resources:
+    requests:
+      storage: 10Mi
+  dataSource:
+    kind: PersistentVolumeClaim
+    name: longhorn-original-claim

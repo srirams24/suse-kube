@@ -1,0 +1,22 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: configmap-volume-pod
+  labels:
+    purpose: demonstrate-volume-configmaps
+spec:
+  containers:
+    - name: configmap-volume-container
+      image: opensuse/leap:15.5
+      command:
+        - "bin/bash"
+        - "-c"
+        - 'while true; do sleep 60; done'
+      volumeMounts:
+        - name: config-volume
+          mountPath: /etc/config
+  volumes:
+    - name: config-volume
+      configMap:
+        name: configdir
+

@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nginx-statefulset
+  labels:
+    env: "app"
+    owner: nginxss
+spec:
+  selector:
+    matchLabels:
+      app: nginxss
+  replicas: 4
+  minReadySeconds: 5 
+  updateStrategy:
+   type: RollingUpdate
+   rollingUpdate:
+    maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: nginxss
+    spec:
+      containers:
+      - name: nginxss
+        image: nginx:1.25.1
+        ports:
+        - containerPort: 80

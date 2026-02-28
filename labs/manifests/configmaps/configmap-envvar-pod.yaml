@@ -1,0 +1,18 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: configmap-envvar-pod
+  labels:
+    purpose: demonstrate-envvar-configmaps
+spec:
+  containers:
+    - name: configmap-envvar-demo-container
+      image: opensuse/leap:15.5
+      command:
+        - "bin/bash"
+        - "-c"
+        - 'while true; do sleep 60; done'
+      envFrom:
+        - configMapRef:
+            name: my-configmap
+

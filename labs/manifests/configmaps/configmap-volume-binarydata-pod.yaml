@@ -1,0 +1,22 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: configmap-volume-binarydata-pod
+  labels:
+    purpose: demonstrate-volume-binarydata-configmaps
+spec:
+  containers:
+    - name: configmap-volume-binarydata-container
+      image: opensuse/leap:15.5
+      command:
+        - "bin/bash"
+        - "-c"
+        - 'while true; do sleep 60; done'
+      volumeMounts:
+        - name: binarydata-volume
+          mountPath: /binarydata
+  volumes:
+    - name: binarydata-volume
+      configMap:
+        name: binarydata-configmap
+

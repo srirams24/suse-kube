@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-with-init
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25.0
+    ports:
+    - containerPort: 80
+    volumeMounts:
+    - name: webdir
+      mountPath: /usr/share/nginx/html
+  initContainers:
+  - name: retrieve
+    image: busybox
+    command:
+    - wget
+    - "-O"
+    - "/webdir/index.html"
+    - http://172.30.201.2/repo/download/downloaded_webpage.html
+    volumeMounts:
+    - name: webdir
+      mountPath: "/webdir"
+  dnsPolicy: Default
+  volumes:
+  - name: webdir
+    emptyDir: {}

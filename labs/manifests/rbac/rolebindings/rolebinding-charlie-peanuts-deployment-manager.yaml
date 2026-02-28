@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: charlie-peanuts-deployment-manager
+  namespace: peanuts
+subjects:
+- kind: ServiceAccount
+  name: charlie
+roleRef:
+  kind: Role
+  name: peanuts-deployment-manager
+  apiGroup: rbac.authorization.k8s.io
